@@ -30,18 +30,25 @@ Connections over the socket use the same authentication as the network
 listeners: a username and password is required, and anonymous connections are
 refused.
 
+The socket is owned by `root` and only accessible to `root`, so the client must
+run as `root` to connect. The app needs write access to the shared folder
+(`share:rw`) to create the socket, also when the option is disabled.
+
 ### Use the socket in Home Assistant
 
 1. Enable `unix_socket` and restart the app.
-2. Go to **Settings** > **Devices & services** > **MQTT** and reconfigure the
-   broker, or set up a new MQTT entry.
-3. Under **Other settings**, set **MQTT transport** to `Unix socket`.
-4. Enter the socket path as the broker. The port is ignored.
-5. Enter a username and password of a Home Assistant user or of a login
+2. When the MQTT integration is set up through the discovery or the app, Home
+   Assistant asks whether to connect through the unix socket (recommended) or
+   over the network.
+3. To change an existing entry, go to **Settings** > **Devices & services** >
+   **MQTT**, choose **Reconfigure** and select **Through a unix socket**. The
+   socket path is suggested when it is known.
+4. Enter a username and password of a Home Assistant user or of a login
    configured in the app.
 
-TLS and WebSocket settings do not apply to the socket transport.
+The host, port, TLS and WebSocket settings of the entry are kept, but not used
+while the unix socket is used.
 
 Automatic discovery advertises the TCP listener on port `1883`. When
-`unix_socket` is enabled, the discovery information also contains the socket
-path in the `socket` field.
+`unix_socket` is enabled and the socket exists, the discovery information also
+contains the socket path in the `socket` field.

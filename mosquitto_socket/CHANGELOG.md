@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+- Wait for the unix socket before advertising it in the discovery information
+- Only remove the socket path if it is a socket
+- Document the socket permissions and the `share:rw` mapping
+
 ## 0.1.4
 
 - Map the `share` folder read-write, so the app can create the socket
