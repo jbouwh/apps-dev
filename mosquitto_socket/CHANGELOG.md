@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- Place the socket in `/share/<app hostname>/mosquitto.sock`
+- Advertise the socket path in the discovery information
+
 ## 0.1.1
 
 - Fix the init script not being executable, which stopped the app from starting

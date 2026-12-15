@@ -64,7 +64,7 @@ listener 1884
 protocol websockets
 
 {{ if .unix_socket }}
-listener 0 /share/mosquitto_socket/mosquitto.sock
+listener 0 {{ .unix_socket_path }}
 protocol mqtt
 {{ end }}
 

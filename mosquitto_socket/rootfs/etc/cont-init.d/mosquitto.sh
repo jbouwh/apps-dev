@@ -15,6 +15,7 @@ declare log_type
 declare password
 declare service_password
 declare ssl
+declare unix_socket_path
 declare username
 
 # Read or create system account data
@@ -78,10 +79,11 @@ else
   ssl="false"
 fi
 
+unix_socket_path="/share/$(hostname)/mosquitto.sock"
 if bashio::config.true 'unix_socket'; then
-  mkdir -p /share/mosquitto_socket
-  rm -f /share/mosquitto_socket/mosquitto.sock
-  bashio::log.info "Unix socket enabled: /share/mosquitto_socket/mosquitto.sock"
+  mkdir -p "$(dirname "${unix_socket_path}")"
+  rm -f "${unix_socket_path}"
+  bashio::log.info "Unix socket enabled: ${unix_socket_path}"
 fi
 
 # Get log options as raw JSON types for tempio
@@ -101,6 +103,7 @@ bashio::var.json \
   require_certificate "^$(bashio::config 'require_certificate')" \
   ssl "^${ssl}" \
   unix_socket "^$(bashio::config 'unix_socket')" \
+  unix_socket_path "${unix_socket_path}" \
   debug "^$(bashio::config 'debug')" \
   | tempio \
     -template /usr/share/tempio/mosquitto.gtpl \

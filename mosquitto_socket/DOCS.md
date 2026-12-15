@@ -15,11 +15,13 @@ If set to `true`, Mosquitto listens on a unix domain socket, in addition to
 the network listeners:
 
 ```text
-/share/mosquitto_socket/mosquitto.sock
+/share/<app hostname>/mosquitto.sock
 ```
 
-The path is the same as seen from the Home Assistant Core container, because
-both containers use the `/share` folder.
+The app hostname is the hostname of the app container, for example
+`core-mosquitto` for the official app. The path is the same as seen from the
+Home Assistant Core container, because both containers use the `/share`
+folder. The app creates the folder.
 
 Connections over the socket use the same authentication as the network
 listeners: a username and password is required, and anonymous connections are
@@ -31,11 +33,12 @@ refused.
 2. Go to **Settings** > **Devices & services** > **MQTT** and reconfigure the
    broker, or set up a new MQTT entry.
 3. Under **Other settings**, set **MQTT transport** to `Unix socket`.
-4. Enter `/share/mosquitto_socket/mosquitto.sock` as the broker. The port is
-   ignored.
+4. Enter the socket path as the broker. The port is ignored.
 5. Enter a username and password of a Home Assistant user or of a login
    configured in the app.
 
 TLS and WebSocket settings do not apply to the socket transport.
 
-Automatic discovery still advertises the TCP listener on port `1883`.
+Automatic discovery advertises the TCP listener on port `1883`. When
+`unix_socket` is enabled, the discovery information also contains the socket
+path in the `socket` field.

@@ -47,9 +47,10 @@ configuration:
   unix_socket:
     name: Unix socket
     description: >-
-      Also listen on the unix socket `/share/mosquitto_socket/mosquitto.sock`
-      (path as seen from Home Assistant Core). Authentication is the same as
-      for the other listeners.
+      Also listen on a unix socket in the shared `/share` folder:
+      `/share/<app hostname>/mosquitto.sock`. The path is the same as seen from
+      Home Assistant Core. Authentication is the same as for the other
+      listeners.
   debug:
     name: Debug
     description: >-
