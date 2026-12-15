@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Remove a left-over socket when `unix_socket` is disabled
+
 ## 0.1.2
 
 - Place the socket in `/share/<app hostname>/mosquitto.sock`

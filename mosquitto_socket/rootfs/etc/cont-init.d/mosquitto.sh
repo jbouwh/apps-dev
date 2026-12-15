@@ -84,6 +84,9 @@ if bashio::config.true 'unix_socket'; then
   mkdir -p "$(dirname "${unix_socket_path}")"
   rm -f "${unix_socket_path}"
   bashio::log.info "Unix socket enabled: ${unix_socket_path}"
+else
+  rm -f "${unix_socket_path}"
+  rmdir "$(dirname "${unix_socket_path}")" 2> /dev/null || true
 fi
 
 # Get log options as raw JSON types for tempio
