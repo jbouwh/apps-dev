@@ -15,13 +15,16 @@ If set to `true`, Mosquitto listens on a unix domain socket, in addition to
 the network listeners:
 
 ```text
-/share/<app hostname>/mosquitto.sock
+/share/core-mosquitto/mosquitto.sock
 ```
 
-The app hostname is the hostname of the app container, for example
-`core-mosquitto` for the official app. The path is the same as seen from the
-Home Assistant Core container, because both containers use the `/share`
-folder. The app creates the folder.
+The path is the same as seen from the Home Assistant Core container, because
+both containers use the `/share` folder. The app creates the folder.
+
+**Note:** `core-mosquitto` is the hostname of the official app container. This
+test app is installed from a custom repository, so its hostname, and with it the
+path, starts with the repository identifier. The discovery information
+contains the exact path.
 
 Connections over the socket use the same authentication as the network
 listeners: a username and password is required, and anonymous connections are

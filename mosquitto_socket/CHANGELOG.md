@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Map the `share` folder read-write, so the app can create the socket
+
 ## 0.1.3
 
 - Remove a left-over socket when `unix_socket` is disabled

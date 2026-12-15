@@ -1,4 +1,4 @@
-version: 0.1.3
+version: 0.1.4
 slug: mosquitto_socket
 name: Mosquitto broker (unix socket test)
 description: Mosquitto broker with an optional unix socket listener, for testing only
@@ -11,7 +11,7 @@ discovery:
 - mqtt
 map:
 - ssl
-- share
+- share:rw
 options:
   logins: []
   log_dest: []
