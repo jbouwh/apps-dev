@@ -9,6 +9,9 @@ provides the same `mqtt` service as the official one.
 
 ## Option: `unix_socket` (optional)
 
+This option is not part of the default configuration. To see it on the
+**Configuration** tab, turn on **Show unused optional configuration options**.
+
 Default value: `false`
 
 If set to `true`, Mosquitto listens on a unix domain socket, in addition to
@@ -47,7 +50,8 @@ the shared folder are trusted.
 
 ### Use the socket in Home Assistant
 
-1. Enable `unix_socket` and restart the app.
+1. On the **Configuration** tab, turn on **Show unused optional configuration
+   options**, enable `unix_socket`, save and restart the app.
 2. When the MQTT integration is set up through the discovery or the app, Home
    Assistant asks whether to connect through the unix socket (recommended) or
    over the network.
