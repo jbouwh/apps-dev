@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- Only add the `unix_socket` option to the configuration when it is set
+
 ## 0.1.7
 
 - Make the `unix_socket` option optional

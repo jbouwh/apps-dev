@@ -7,7 +7,7 @@ listener. All other options work as described in the
 Only one Mosquitto app can run at a time: this app uses the same ports and
 provides the same `mqtt` service as the official one.
 
-## Option: `unix_socket`
+## Option: `unix_socket` (optional)
 
 Default value: `false`
 

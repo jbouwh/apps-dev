@@ -1,4 +1,4 @@
-version: 0.1.7
+version: 0.1.8
 slug: mosquitto_socket
 name: Mosquitto broker (unix socket test)
 description: Mosquitto broker with an optional unix socket listener, for testing only
@@ -22,7 +22,6 @@ options:
   customize:
     active: false
     folder: mosquitto
-  unix_socket: false
 ports:
   1883/tcp: 1883
   1884/tcp: 1884
