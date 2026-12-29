@@ -1,4 +1,4 @@
-version: 0.1.6
+version: 0.1.7
 slug: mosquitto_socket
 name: Mosquitto broker (unix socket test)
 description: Mosquitto broker with an optional unix socket listener, for testing only
@@ -44,7 +44,7 @@ schema:
   customize:
     active: bool
     folder: str
-  unix_socket: bool
+  unix_socket: bool?
   debug: bool?
 services:
 - mqtt:provide

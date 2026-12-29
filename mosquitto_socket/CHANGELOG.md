@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.7
+
+- Make the `unix_socket` option optional
+
 ## 0.1.6
 
 - Do not start when something other than a socket exists at the socket path
