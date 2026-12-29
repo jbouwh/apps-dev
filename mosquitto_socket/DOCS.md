@@ -34,6 +34,17 @@ The socket is owned by `root` and only accessible to `root`, so the client must
 run as `root` to connect. The app needs write access to the shared folder
 (`share:rw`) to create the socket, also when the option is disabled.
 
+When the option is disabled, the socket is removed again. The folder is left in
+place.
+
+If something other than a socket already exists at the socket path, the app does
+not start and logs an error. Remove it or disable the option.
+
+A unix socket has no server authentication, so every app with write access to
+`/share` can replace the socket and capture the credentials of a client that
+connects through it. Only enable `unix_socket` if all apps with write access to
+the shared folder are trusted.
+
 ### Use the socket in Home Assistant
 
 1. Enable `unix_socket` and restart the app.

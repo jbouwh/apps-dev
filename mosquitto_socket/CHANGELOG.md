@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.6
+
+- Do not start when something other than a socket exists at the socket path
+- Leave the socket folder in place when `unix_socket` is disabled
+- Document that apps with write access to `/share` can replace the socket
+
 ## 0.1.5
 
 - Wait for the unix socket before advertising it in the discovery information
